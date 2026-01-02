@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #d7efff; /* Light blue background */
+            color: #2c3e50; /* Dark text color for readability */
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2980b9; /* Blue color for header */
+            font-weight: bold;
+        }
+
+        /* Main content section */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        section {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            background-color: #ffffff; /* White background for content */
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #34495e; /* Dark grey text for section titles */
+        }
+
+        label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            background-color: #f8f8f8;
+        }
+
+        button {
+            background-color: #2980b9; /* Blue button */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #3498db; /* Lighter blue on hover */
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        /* Sidebar menu styling */
+        #menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #34495e; /* Dark grey color for the sidebar */
+            overflow-x: hidden;
+            transition: width 0.5s ease;
+            padding-top: 60px;
+            color: white;
+        }
+
+        #menu a {
+            color: white;
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 25px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        #menu a:hover {
+            background-color: #2980b9;
+        }
+
+        #menu .closebtn {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        /* Main menu toggle button */
+        #mainbox {
+            cursor: pointer;
+            font-size: 30px;
+            color: #2980b9;
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar menu button -->
+    <div id="mainbox" onclick="openFunction()">&#9776; Menu
+        <header>
+         
+        </header>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="menu">
+        <a href="login .html"><h4>Étudiant</h4></a><br>
+
+        <div class="container">
+            <div class="navigation">
+                <ul>
+                    <li><a href="tableau de bord .html">dashboard</a></li>
+                       <li><a href="login .html">Login</a></li>
+                       <li><a href="postuler.html">Candidatures</a></li>
+                       <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                       <li><a href="les projets.html">Projets</a></li>
+                       <li><a href="communication.html">Communication</a></li>
+                       <li><a href="settings.html">Settings</a></li>
+                      
+                       <!-- Hidden Link -->
+                     
+                   </ul>
+            </div>
+        </div>
+
+        <!-- Close button for the menu -->
+        <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+    </div>
+
+    <!-- Main content -->
+    <main>
+        <section>
+            <h2>Login</h2>
+
+            <!-- Login Form -->
+            <form action="login.PHP" method="POST">
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Password :</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>Don't you have an account yet? <a href="sign up.html">Sign Up</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Plateforme de Communication</p>
+    </footer>
+
+    <script>
+        // Open the sidebar menu
+        function openFunction() {
+            document.getElementById("menu").style.width = "250px"; // Set the width to 250px to open the sidebar
+         
+        }
+
+        // Close the sidebar menu
+        function cloceFonction() {
+            document.getElementById("menu").style.width = "0"; // Set the width back to 0 to close the sidebar
+           
+        }
+    </script>
+
+</body>
+</html>

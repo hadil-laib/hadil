@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="menu.css">
+    <title>Postuler à un projet</title>
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body and overall page layout */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d7efff; /* Light blue background */
+            color: #2c3e50; /* Dark text color */
+            padding: 20px;
+            line-height: 1.6;
+            transition: background-color 0.3s ease; /* Smooth background color transition */
+        }
+
+        /* Heading styles */
+        h1 {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            text-align: center;
+            margin-top: 30px;
+            color: #2980b9; /* Blue color for heading */
+        }
+
+        .container {
+            width: 90%;
+            margin: 0 auto;
+            max-width: 800px;
+        }
+
+        /* Profile container styling */
+        .profile-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #fff; /* White background for form */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for form */
+        }
+
+        /* Input and button styling */
+        input[type="text"], input[type="email"], input[type="checkbox"], button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: #2980b9; /* Blue background for button */
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3498db; /* Lighter blue on hover */
+        }
+
+        label {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: #333; /* Darker label text */
+        }
+
+        /* Sidebar menu styling */
+        #menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #34495e; /* Dark grey color for the sidebar */
+            overflow-x: hidden;
+            transition: width 0.5s ease; /* Smooth width transition */
+            padding-top: 60px;
+            color: white;
+        }
+
+        #menu a {
+            color: white;
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 25px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        #menu a:hover {
+            background-color: #2980b9; /* Blue hover effect */
+        }
+
+        #menu .closebtn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Main menu toggle button */
+        #mainbox {
+            cursor: pointer;
+            font-size: 30px;
+            color: #2980b9;
+            transition: color 0.3s ease; /* Smooth transition for button color */
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar menu button -->
+    <div id="mainbox" onclick="openFunction()">&#9776; Menu</div>
+
+    <!-- Sidebar -->
+    <div id="menu">
+        <a href="login .html"><h4>Étudiant</h4></a><br>
+
+        <div class="container">
+            <div class="navigation">
+                <ul>
+                    <li><a href="tableau de bord .html">dashboard</a></li>
+                    <li><a href="login .html">Login</a></li>
+                    <li><a href="postuler.html">Candidatures</a></li>
+                    <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                    <li><a href="les projets.html">Projets</a></li>
+                    <li><a href="communication.html">Communication</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>            
+            </div>
+        </div>
+
+        <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+    </div>
+
+    <!-- Form for project application -->
+    <div class="container">
+        <section class="profile-container">
+            <form action="submit_form.php" method="POST">
+                <h1>Formulaire de Candidature</h1>
+
+                <label for="nom">Nom  :</label>
+                <input type="text" id="nom" name="nom" required><br>
+
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required><br>
+
+                <label for="sujets">Choisissez les projets :</label><br><br>
+
+                <input type="checkbox" id="projet1" name="projets[]" value="Projet A">
+                <label for="projet1">ToDoApp - Gestion des tâches quotidiennes</label><br><br>
+
+                <input type="checkbox" id="projet2" name="projets[]" value="Projet B">
+                <label for="projet2">TravelEase - Réservation de Voyages</label><br><br>
+
+                <input type="checkbox" id="projet3" name="projets[]" value="Projet C">
+                <label for="projet3">MovieMate - Système de recommandation de films</label><br><br>
+
+                <input type="checkbox" id="projet4" name="projets[]" value="Projet D">
+                <label for="projet4">HealthTrack - Suivi de Santé et de Bien-être</label><br><br>
+
+                <input type="checkbox" id="projet5" name="projets[]" value="Projet E">
+                <label for="projet5">Stockify - Gestion de Stock et Inventaire</label><br><br>
+
+                <input type="checkbox" id="projet6" name="projets[]" value="Projet F">
+                <label for="projet6">SentimentAnalyzer - Analyse des Sentiments sur les Réseaux Sociaux</label><br><br>
+
+                <button type="submit">Soumettre ma candidature</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- jQuery and custom scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // Open the sidebar menu
+        function openFunction() {
+            document.getElementById("menu").style.width = "250px"; // Set the width to 250px to open the sidebar
+        }
+
+        // Close the sidebar menu
+        function cloceFonction() {
+            document.getElementById("menu").style.width = "0"; // Set the width back to 0 to close the sidebar
+        }
+    </script>
+
+</body>
+</html>

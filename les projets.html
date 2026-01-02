@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets de Développement Web</title>
+    <link rel="stylesheet" href="menu.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #d6d8db;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Project Box */
+        .project-box {
+            background-color: rgba(133, 172, 216, 0.836);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .project-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .project-description {
+            font-size: 16px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        /* Sidebar Styles */
+        #menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #34495e;
+            overflow-y: auto;  /* Allow scrolling */
+            transition: width 0.5s ease;
+            padding-top: 20px;
+        }
+
+        #menu a {
+            color: white;
+            padding: 16px;
+            text-decoration: none;
+            font-size: 18px;  /* Reduced font size */
+            display: block;
+            transition: 0.3s;
+        }
+
+        #menu a:hover {
+            background-color: #2980b9;
+        }
+
+        /* Main button */
+        #mainbox {
+            font-size: 30px;
+            color: #2980b9;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* Close button */
+        #menu .closebtn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <script>
+        function openFunction() {
+            document.getElementById("menu").style.width = "250px"; // Open sidebar
+        }
+        
+        function cloceFonction() {
+            document.getElementById("menu").style.width = "0"; // Close sidebar
+        }
+    </script>
+
+    <!-- Main menu button -->
+    <div id="mainbox" onclick="openFunction()">&#9776; Menu
+        <header>
+            <h1>successful Student</h1>
+        </header>
+    </div>
+
+    <!-- Sidebar menu -->
+    <div id="menu" class="sidemenu">
+        <a href="login .html"><h4>Étudiant</h4></a><br>
+
+        <div class="container">
+            <div class="navigation">
+                <ul>
+                    <li><a href="tableau de bord .html">dashboard</a></li>
+                       <li><a href="login .html">Login</a></li>
+                       <li><a href="postuler.html">Candidatures</a></li>
+                       <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                       <li><a href="les projets.html">Projets</a></li>
+                       <li><a href="communication.html">Communication</a></li>
+                       <li><a href="settings.html">Settings</a></li>
+                      
+                       <!-- Hidden Link -->
+                     
+                   </ul>
+            </div>
+        </div>
+
+        <!-- Close button for sidebar -->
+        <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+    </div>
+
+    <!-- Project Content -->
+    <div class="container">
+        <!-- Project Box 1 -->
+        <div class="project-box">
+            <div class="project-title">ToDoApp - Gestion des tâches quotidiennes</div>
+            <div class="project-description">
+                Une application mobile qui permet aux utilisateurs de gérer leurs tâches quotidiennes. L'application inclut des fonctionnalités telles que l'ajout de tâches, la définition de priorités, la création de sous-tâches et l'envoi de rappels. Elle offre également un suivi de l'accomplissement des tâches et des statistiques sur la productivité.
+            </div>
+            <div class="project-details">
+                <p><span>Technologies utilisées :</span></p>
+                <ul class="tech-list">
+                    <li>Frontend : Flutter ou React Native </li>
+                    <li>Backend : Firebase </li>
+                    <li>Base de données : Firestore</li>
+                    <li>Notifications push : Firebase Cloud Messaging</li>
+                </ul>
+            </div>
+            <div class="project-footer">
+                <span>Mots-clés : Application mobile, gestion des tâches, productivité, rappels</span>
+                <span>Statut : En cours</span>
+            </div>
+            <span>API : REST API </span>
+            <span>Objectif : Offrir une solution simple et efficace pour gérer les tâches et améliorer la productivité personnelle.</span>
+        </div>
+
+        <!-- Project Box 2 -->
+        <div class="project-box">
+            <div class="project-title">TravelEase - Réservation de Voyages</div>
+            <div class="project-description">
+                Ce projet consiste à développer une plateforme web permettant aux utilisateurs de rechercher et de réserver des voyages (vols, hôtels, et activités). Les utilisateurs peuvent filtrer par prix, destination, dates, et autres critères. Il y a également une fonctionnalité de recommandation basée sur les préférences et l'historique de recherche.
+            </div>
+            <div class="project-details">
+                <p><span>Technologies utilisées :</span></p>
+                <ul class="tech-list">
+                    <li>Frontend : React.js ou Vue.js</li>
+                    <li>Base de données : MongoDB ou PostgreSQL</li>
+                    <li>Backend : Node.js avec Express</li>
+                </ul>
+            </div>
+            <div class="project-footer">
+                <span>Mots-clés : Réservation de voyages, plateforme web, e-commerce, API de voyages</span>
+                <span>Statut : Terminé</span>
+            </div>
+            <span>API : Amadeus API ou Skyscanner API pour les données de vols et d'hôtels</span>
+            <span>Outils de paiement : Stripe ou PayPal pour les paiements en ligne</span>
+            <span>Sécurité : OAuth pour l'authentification et la gestion des comptes utilisateurs</span>
+            <span>Objectif : Créer une plateforme simple et performante pour la réservation de voyages tout en intégrant des recommandations personnalisées.</span>
+        </div>
+
+        <!-- Project Box 3 -->
+        <div class="project-box">
+            <div class="project-title">MovieMate - Système de recommandation de films</div>
+            <div class="project-description">
+                Ce projet consiste à développer un système de recommandation de films basé sur les préférences des utilisateurs. L'algorithme recommande des films en fonction de l'historique de visionnage, des évaluations et des genres préférés. Il pourrait aussi inclure une fonctionnalité de comparaison de films avec des critiques.
+            </div>
+            <div class="project-details">
+                <p><span>Technologies utilisées :</span></p>
+                <ul class="tech-list">
+                    <li>Frontend : React.js ou Vue.js pour une interface utilisateur dynamique</li>
+                    <li>Bibliothèques ML : TensorFlow ou Scikit-Learn</li>
+                    <li>Data : MovieLens dataset ou TMDB API pour obtenir des données sur les films</li>
+                    <li>Backend : Flask ou Django pour le serveur API</li>
+                    <li>Base de données : MongoDB ou MySQL</li>
+                    <li>Python pour la logique de traitement et les algorithmes</li>
+                </ul>
+            </div>
+            <div class="project-footer">
+                <span>Mots-clés : Machine learning, recommandation, films, IA, Python</span>
+                <span>Statut : En développement</span>
+            </div>
+            <span>Objectif : Créer un moteur de recommandation de films intelligent qui propose des suggestions pertinentes aux utilisateurs.</span>
+        </div>
+
+        <!-- Project Box 4 -->
+        <div class="project-box">
+            <div class="project-title">HealthTrack - Suivi de Santé et de Bien-être</div>
+            <div class="project-description">
+                Une application web ou mobile qui permet aux utilisateurs de suivre leurs paramètres de santé (poids, activité physique, sommeil, nutrition, etc.). L'application permet également d'établir des objectifs de santé et de bien-être, de suivre les progrès au fil du temps, et d'envoyer des rappels et des notifications pour aider à maintenir la motivation.
+            </div>
+            <div class="project-details">
+                <p><span>Technologies utilisées :</span></p>
+                <ul class="tech-list">
+                    <li>Frontend : React.js</li>
+                    <li>Backend : Node.js avec Express</li>
+                    <li>Base de données : MongoDB ou PostgreSQL</li>
+                    <li>Notifications push : Firebase Cloud Messaging</li>
+                </ul>
+            </div>
+            <div class="project-footer">
+                <span>API : Intégration avec des API de santé (par exemple Google Fit ou Apple HealthKit)</span>
+                <span>Statut : En développement</span>
+            </div>
+            <span>Objectif : Fournir une plateforme pour aider les utilisateurs à suivre et améliorer leur bien-être au quotidien.</span>
+        </div>
+
+        <!-- Project Box 5 -->
+        <div class="project-box">
+            <div class="project-title">Stockify - Gestion de Stock et Inventaire</div>
+            <div class="project-description"> 
+                Ce projet a pour but de créer un système de gestion de stock pour une boutique en ligne. Le système permet de suivre l'inventaire, de gérer les produits, de générer des alertes lorsque les stocks sont faibles, et d'effectuer des commandes automatiquement en fonction des niveaux de stock. Une interface pour visualiser les statistiques de vente et les prévisions est également incluse.
+            </div>
+            <div class="project-details">
+                <p><span>Technologies utilisées :</span></p>
+                <ul class="tech-list">
+                    <li>Frontend : Vue.js ou React.js</li>
+                    <li>Backend : Node.js ou Django</li>
+                    <li>Base de données : MySQL ou PostgreSQL</li>
+                    <li>API : API REST pour gérer les produits et l'inventaire</li>
+                </ul>
+            </div>
+            <div class="project-footer">
+                <span>Mots-clés : Gestion de stock, inventaire, boutique en ligne, API</span>
+                <span>Statut : En développement</span>
+            </div>
+            <span>Objectif : Créer un outil complet pour gérer les stocks et les commandes d'une boutique en ligne.</span>
+        </div>
+        <!-- Project Box 6 -->
+        <div class="project-box">
+            <div class="project-title">EduLearn - Plateforme d'apprentissage en ligne</div>
+            <div class="project-description">
+                Ce projet consiste à créer une plateforme d'apprentissage en ligne où les utilisateurs peuvent accéder à des cours dans divers domaines (mathématiques, sciences, langues, etc.). Les utilisateurs peuvent suivre des cours, passer des quiz, et obtenir des certificats. La plateforme inclut également une fonctionnalité de suivi des progrès, des évaluations et des forums pour discuter des cours.
+            </div>
+            <div class="project-details">
+                <p><span>Technologies utilisées :</span></p>
+                <ul class="tech-list">
+                    <li>Frontend : Angular ou React.js</li>
+                    <li>Backend : Node.js avec Express</li>
+                    <li>Base de données : MongoDB ou MySQL</li>
+                    <li>API de vidéo : YouTube API ou Vimeo pour les vidéos de cours</li>
+                    <li>Plateforme de paiement : Stripe pour l'achat de cours</li>
+                </ul>
+            </div>
+            <div class="project-footer">
+                <span>Mots-clés : Apprentissage en ligne, plateforme éducative, e-learning, quiz, forums</span>
+                <span>Statut : En développement</span>
+            </div>
+            <span>Objectif : Fournir une plateforme pour l'apprentissage à distance avec des fonctionnalités interactives pour les étudiants.</span>
+        </div>
+
+    </div>
+
+</body>
+</html>

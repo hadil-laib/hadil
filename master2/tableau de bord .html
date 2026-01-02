@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord des Candidatures</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #d6d8db;
+    
+    }
+    .container {
+      margin-top: 20px;
+    }
+    .card {
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+    .stat-card {
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    .stat-card h2 {
+      margin-bottom: 10px;
+    }
+    .chart-container {
+      margin-top: 40px;
+      color:white ;
+    }
+    h1 {
+    
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    header h2 {
+      text-align: center;
+    }
+    h2 {
+      color: #f8f9fa;
+    }
+.col-md-4.h2{
+    color: #f8f9fa;
+}
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 20px;
+    }
+
+    header h2 {
+        font-size: 28px;
+    }
+
+    form label, form input, form textarea, form button {
+        font-size: 14px;
+    }
+}
+.text-center-mb-5{
+color: #f8f9fa;
+text-align: center;
+}
+/* Sidebar menu styling */
+#menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #34495e; /* Dark grey color for the sidebar */
+            overflow-x: hidden;
+            transition: width 0.5s ease;
+            padding-top: 60px;
+            color: white;
+        }
+
+        #menu a {
+            color: white;
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 25px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        #menu a:hover {
+            background-color: #2980b9;
+        }
+
+        #menu .closebtn {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        /* Main menu toggle button */
+        #mainbox {
+            cursor: pointer;
+            font-size: 30px;
+            color: #2980b9;
+            transition: color 0.3s ease;
+        }
+  </style>
+</head>
+<body>
+ <!-- code mainbox "navbox" -->
+  <!-- Sidebar menu button -->
+  <div id="mainbox" onclick="openFunction()">&#9776; Menu
+    <header>
+     
+    </header>
+</div>
+
+<!-- Sidebar -->
+<div id="menu">
+    <a href="login .html"><h4>Étudiant</h4></a><br>
+
+    <div class="container">
+        <div class="navigation">
+            <ul>
+                <li><a href="tableau de bord .html">dashboard</a></li>
+                   <li><a href="login .html">Login</a></li>
+                   <li><a href="postuler.html">Candidatures</a></li>
+                   <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                   <li><a href="les projets.html">Projets</a></li>
+                   <li><a href="communication.html">Communication</a></li>
+                   <li><a href="settings.html">Settings</a></li>
+                  
+                   <!-- Hidden Link -->
+                 
+               </ul>
+        </div>
+    </div>
+
+    <!-- Close button for the menu -->
+    <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+</div>
+
+  
+ 
+<div class="container">
+    <h1 class="text-center-mb-5">Tableau de Bord des Candidatures</h1>
+
+    <!-- Cartes statistiques -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="stat-card" style="background-color: #99cae1;" id="totalCandidaturesCard">
+                <h2>Total Candidatures</h2>
+                <p id="totalCandidatures">0</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="background-color:  #012e43;;" id="acceptesCard">
+                <h2>Acceptées</h2>
+                <p id="acceptes">0</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="background-color: rgba(40, 88, 125, 0.712)" id="refuseesCard">
+                <h2>Refusées</h2>
+                <p id="refusees">0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="row chart-container">
+        <div class="col-md-6">
+            <h4>Répartition des Candidatures</h4>
+            <canvas id="candidatureChart"></canvas>
+        </div>
+        <div class="col-md-6">
+            <h4>Candidatures par Mois</h4>
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+</div>
+<script>
+    // Open the sidebar menu
+    function openFunction() {
+        document.getElementById("menu").style.width = "250px"; // Set the width to 250px to open the sidebar
+     
+    }
+
+    // Close the sidebar menu
+    function cloceFonction() {
+        document.getElementById("menu").style.width = "0"; // Set the width back to 0 to close the sidebar
+       
+    }
+</script>
+<!-- Javascript -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+<script>
+    // Données simulées
+    const total = 120;
+    const acceptes = 80;
+    const refusees = 30;
+    const enAttente = 10;
+
+    // Mettre à jour les statistiques
+    document.getElementById('totalCandidatures').innerText = total;
+    document.getElementById('acceptes').innerText = acceptes;
+    document.getElementById('refusees').innerText = refusees;
+
+    // Assigner la couleur du texte en fonction des cartes
+    document.getElementById('totalCandidatures').style.color = 'blue';
+    document.getElementById('acceptes').style.color = 'rgba(42, 55, 175, 0.932)';
+    document.getElementById('refusees').style.color = 'rgba(40, 88, 125, 0.712)';
+
+    // Graphique pour la répartition des candidatures
+    const ctx1 = document.getElementById('candidatureChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'pie',
+      data: {
+        labels: ['Acceptées', 'Refusées', 'En Attente'],
+        datasets: [{
+          label: 'Répartition des Candidatures',
+          data: [acceptes, refusees, enAttente],
+          backgroundColor: ['#99cae1;', '#012e43', 'rgba(40, 88, 125, 0.712)'],
+        }]
+      },
+    });
+
+    // Graphique pour les candidatures par mois
+    const ctx2 = document.getElementById('monthlyChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'],
+        datasets: [{
+          label: 'Candidatures par Mois',
+          data: [10, 15, 8, 12, 18, 22, 25, 30, 20, 17, 19, 30],
+          
+          backgroundColor: '#99cae1',
+        }]
+      },
+    });
+</script>
+
+</body>
+</html>

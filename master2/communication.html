@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d7efff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+          
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input[type="submit"] {
+            background-color: #040405;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #4391d0;
+        }
+          /* Sidebar menu styling */
+          #menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #34495e; /* Dark grey color for the sidebar */
+            overflow-x: hidden;
+            transition: width 0.5s ease;
+            padding-top: 60px;
+            color: white;
+        }
+
+        #menu a {
+            color: white;
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 25px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        #menu a:hover {
+            background-color: #2980b9;
+        }
+
+        #menu .closebtn {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        /* Main menu toggle button */
+        #mainbox {
+            cursor: pointer;
+            font-size: 30px;
+            color: #2980b9;
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+<!-- Sidebar menu button -->
+<div id="mainbox" onclick="openFunction()">&#9776; Menu
+    <header>
+    
+    </header>
+</div>
+
+<!-- Sidebar -->
+<div id="menu">
+    <a href="login .html"><h4>Étudiant</h4></a><br>
+
+    <div class="container">
+        <div class="navigation">
+            <ul>
+                <li><a href="tableau de bord .html">dashboard</a></li>
+                   <li><a href="login .html">Login</a></li>
+                   <li><a href="postuler.html">Candidatures</a></li>
+                   <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                   <li><a href="les projets.html">Projets</a></li>
+                   <li><a href="communication.html">Communication</a></li>
+                   <li><a href="settings.html">Settings</a></li>
+                  
+                   <!-- Hidden Link -->
+                 
+               </ul>
+        </div>
+    </div>
+
+    <!-- Close button for the menu -->
+    <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+</div>
+
+
+
+<div class="container">
+    <h1>Send Message</h1>
+    <form action="communication.php" method="POST">
+        <label for="sender_email">Your Email:</label>
+        <input type="email" name="sender_email" id="sender_email" placeholder="Enter your email" required><br>
+
+        <label for="target">Recipient's Email:</label>
+        <input type="email" name="target" id="target" placeholder="Enter recipient's email" required><br>
+
+        <label for="message">Message:</label><br>
+        <textarea name="message" id="message" placeholder="Type your message here" rows="4" required></textarea><br>
+
+        <input type="submit" value="Send Message">
+    </form>
+</div>
+<script>
+    // Open the sidebar menu
+    function openFunction() {
+        document.getElementById("menu").style.width = "250px"; // Set the width to 250px to open the sidebar
+        
+    }
+
+    // Close the sidebar menu
+    function cloceFonction() {
+        document.getElementById("menu").style.width = "0"; // Set the width back to 0 to close the sidebar
+      
+    }
+</script>
+
+</body>
+</html>

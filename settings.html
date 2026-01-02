@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mettre à jour les informations de l'étudiant</title>
+  <style>
+    /* Same styling as before */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    .form-section {
+      background-color: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #34495e;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    form label {
+      margin-top: 10px;
+    }
+
+    form input, form textarea {
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    form button {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #55adf0;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #55adf0;
+    }
+
+    #menu {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #34495e;
+            overflow-x: hidden;
+            transition: width 0.5s ease;
+            padding-top: 60px;
+            color: white;
+        }
+
+        #menu a {
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 22px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        #menu a:hover {
+            background-color: #2980b9;
+        }
+
+        #menu .closebtn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        /* Main Menu Button */
+        #mainbox {
+            cursor: pointer;
+            font-size: 30px;
+            color: #2980b9;
+            transition: color 0.3s ease;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+  </style>
+</head>
+<body>
+   <!-- Sidebar Menu Button -->
+   <div id="mainbox" onclick="openFunction()">&#9776; Menu</div>
+
+   <!-- Sidebar -->
+   <div id="menu">
+    <a href="login .html"><h4>Étudiant</h4></a><br>
+       <div class="container">
+           <div class="navigation">
+               <ul>
+                <li><a href="tableau de bord .html">dashboard</a></li>
+                   <li><a href="login .html">Login</a></li>
+                   <li><a href="postuler.html">Candidatures</a></li>
+                   <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                   <li><a href="les projets.html">Projets</a></li>
+                   <li><a href="communication.html">Communication</a></li>
+                   <li><a href="settings.html">Settings</a></li>
+                  
+                   <!-- Hidden Link -->
+              
+               </ul>
+           </div>
+       </div>
+       <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+   </div>
+   <script>
+    // Open the sidebar menu
+    function openFunction() {
+        document.getElementById("menu").style.width = "250px"; // Set the width to 250px to open the sidebar
+        document.body.style.backgroundColor = "rgba(0,0,0,0.4)"; // Dim the background
+        document.querySelector("main").style.marginLeft = "250px"; // Smooth transition for main content
+    }
+
+    // Close the sidebar menu
+    function cloceFonction() {
+        document.getElementById("menu").style.width = "0"; // Set the width back to 0 to close the sidebar
+        document.body.style.backgroundColor = "white"; // Restore the normal background
+        document.querySelector("main").style.marginLeft = "0"; // Smooth transition back
+    }
+</script>
+  <div class="container">
+    <header>
+      <h1>Mettre à jour les informations de l'étudiant</h1>
+    </header>
+
+    <section class="form-section">
+      <h2>Formulaire de mise à jour</h2>
+      <form action="settings.php" method="POST" enctype="multipart/form-data">
+        <label for="email">Email (pour rechercher l'étudiant) :</label>
+        <input type="email" id="email" name="email" required>
+
+        <button type="submit">Rechercher</button>
+      </form>
+    </section>
+  </div>
+
+</body>
+</html>

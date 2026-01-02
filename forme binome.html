@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formation de Binôme / Trinôme / Monôme</title>
+  <link rel="stylesheet" href="menu.css">
+
+  <style>
+    /* Global reset for consistent styling */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4; /* Light gray background */
+        color: #333;
+        padding: 20px;
+    }
+
+    h1, h2 {
+        font-family: 'Georgia', serif;
+        text-align: center;
+        color: #2980b9;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 20px;
+       
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Sidebar Menu Styles */
+    #mainbox {
+        font-size: 30px;
+        color: #2980b9;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        padding: 10px;
+      
+        border-radius: 5px;
+    }
+
+    #menu {
+        height: 100%;
+        width: 0;
+        position: fixed;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        background-color: #34495e;
+        overflow-x: hidden;
+        transition: width 0.5s ease;
+        padding-top: 60px;
+    }
+
+    #menu a {
+        color: white;
+        padding: 16px 32px;
+        text-decoration: none;
+        font-size: 25px;
+        display: block;
+        transition: 0.3s;
+    }
+
+    #menu a:hover {
+        background-color: #2980b9; /* Dark blue on hover */
+    }
+
+    #menu .closebtn {
+        position: absolute;
+        top: 15px;
+        right: 25px;
+        font-size: 36px;
+        color: white;
+        cursor: pointer;
+    }
+
+    /* Form Styling */
+    .profile-container {
+        background-color: #99cae1; /* Light blue background */
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .profile-container h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        text-align: center;
+        color: midnightblue;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: rgb(244, 247, 253); /* Light background for input fields */
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: #2980b9;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    button:hover {
+        background-color: #3498db; /* Lighter blue on hover */
+    }
+
+    .form-container {
+        margin-top: 20px;
+    }
+
+    .form-container h3 {
+        margin-bottom: 15px;
+        color: #2980b9;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    /* Media queries for responsiveness */
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+
+        label, input, select, button {
+            font-size: 14px;
+        }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar toggle button -->
+  <div id="mainbox" onclick="openFunction()">&#9776; Menu</div>
+
+  <!-- Sidebar Menu -->
+  <div id="menu">
+    <a href="login .html"><h4>Étudiant</h4></a><br>
+
+      <div class="container">
+          <div class="navigation">
+            <ul>
+                <li><a href="tableau de bord .html">dashboard</a></li>
+                   <li><a href="login .html">Login</a></li>
+                   <li><a href="postuler.html">Candidatures</a></li>
+                   <li><a href="forme binome.html">Formulaire d'équipe</a></li>
+                   <li><a href="les projets.html">Projets</a></li>
+                   <li><a href="communication.html">Communication</a></li>
+                   <li><a href="settings.html">Settings</a></li>
+                  
+              
+               </ul>
+          </div>
+      </div>
+      <a href="javascript:void(0)" class="closebtn" onclick="cloceFonction()">&times;</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="container">
+    <h1>Sélection de l'équipe de travail</h1><br>
+    <section class="profile-container">
+      <form action="formulaire.php" method="POST" enctype="multipart/form-data">
+        <h2>Comment voulez-vous travailler ?</h2>
+        <select id="groupSelect" name="groupType" onchange="displayForm()">
+            <option value="">Sélectionner un groupe</option>
+            <option value="monome">Monome</option>
+            <option value="binome">Binôme</option>
+            <option value="trinome">Trinôme</option>
+        </select>
+
+        <!-- Form for Monome -->
+        <div id="formMonome" class="form-container hidden">
+            <h3>Formulaire pour Monome</h3>
+            <input type="text" name="nom" placeholder="Nom" required>
+            <input type="text" name="prenom" placeholder="Prénom" required>
+            <button type="submit">Envoyer</button>
+        </div>
+</form>
+        <!-- Form for Binome -->
+        <form action="formulaire.php" method="POST" enctype="multipart/form-data">
+        <div id="formBinome" class="form-container hidden">
+            <h3>Formulaire pour Binôme</h3>
+            <input type="text" name="nom1" placeholder="Nom d'étudiant 1" required>
+            <input type="text" name="prenom1" placeholder="Prénom d'étudiant 1" required>
+            <input type="email" name="email1" placeholder="Email" required>
+            <input type="text" name="nom2" placeholder="Nom d'étudiant 2" required>
+            <input type="text" name="prenom2" placeholder="Prénom d'étudiant 2" required>
+            <input type="email" name="email2" placeholder="Email" required>
+            <button type="submit">Envoyer</button>
+        </div>
+        </form>
+        <!-- Form for Trinome -->
+        <form action="formulaire.php" method="POST" enctype="multipart/form-data">
+        <div id="formTrinome" class="form-container hidden">
+            <h3>Formulaire pour Trinôme</h3>
+            <input type="text" name="nom1" placeholder="Nom d'étudiant 1" required>
+            <input type="text" name="prenom1" placeholder="Prénom d'étudiant 1" required>
+            <input type="email" name="email1" placeholder="Email" required>
+            <input type="text" name="nom2" placeholder="Nom d'étudiant 2" required>
+            <input type="text" name="prenom2" placeholder="Prénom d'étudiant 2" required>
+            <input type="email" name="email2" placeholder="Email" required>
+            <input type="text" name="nom3" placeholder="Nom d'étudiant 3" required>
+            <input type="text" name="prenom3" placeholder="Prénom d'étudiant 3" required>
+            <input type="email" name="email3" placeholder="Email" required>
+            <button type="submit">Envoyer </button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <!-- JavaScript to handle form display based on group selection -->
+  <script>
+    function displayForm() {
+        var selectedGroup = document.getElementById("groupSelect").value;
+        // Hide all forms
+        document.getElementById("formMonome").style.display = "none";
+        document.getElementById("formBinome").style.display = "none";
+        document.getElementById("formTrinome").style.display = "none";
+
+        // Show the corresponding form
+        if (selectedGroup === "monome") {
+            document.getElementById("formMonome").style.display = "block";
+        } else if (selectedGroup === "binome") {
+            document.getElementById("formBinome").style.display = "block";
+        } else if (selectedGroup === "trinome") {
+            document.getElementById("formTrinome").style.display = "block";
+        }
+    }
+
+    // Sidebar menu functions
+    function openFunction() {
+        document.getElementById("menu").style.width = "250px"; /* Open the sidebar */
+    }
+
+    function cloceFonction() {
+        document.getElementById("menu").style.width = "0"; /* Close the sidebar */
+    }
+  </script>
+
+</body>
+</html>
